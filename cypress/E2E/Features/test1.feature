@@ -1,6 +1,9 @@
 Feature: Feature name
-    Feature Description : Test 
-Feature Description
+Feature Description : Test 
+
+Background:
+  Given I navigate to x
+  Then I should see elements
+  
 Scenario: test
-  Given I navigate to x 
   Then Footer Navigation elements should be visible
