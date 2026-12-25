@@ -7,6 +7,15 @@ const xlsx = require('xlsx');
 const ExcelJS = require('exceljs');
 
 module.exports = defineConfig({
+  // ✅ 1. AJOUT : Configuration du reporter Mochawesome
+  reporter: 'cypress-mochawesome-reporter',
+  reporterOptions: {
+    reportDir: 'cypress/reports/html',
+    charts: true,
+    reportPageTitle: 'Rapport Tests Automatisés',
+    embeddedScreenshots: true,
+    inlineAssets: true,
+  },
   e2e: {
     // Point d'entrée Node.js exécuté avant le lancement des tests (hors navigateur)
     async setupNodeEvents(on, config) {
@@ -118,6 +127,8 @@ module.exports = defineConfig({
           return null;
         },
       });
+      // ✅ 2. AJOUT : Enregistrement du plugin Mochawesome
+      require('cypress-mochawesome-reporter/plugin')(on);
 
       return config;
     },

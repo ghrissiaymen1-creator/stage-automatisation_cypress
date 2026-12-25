@@ -36,8 +36,7 @@ pipeline{
         stage ('Create Reports Directories') {
             steps {
                 bat '''
-                if not exist "cypress\\reports\\.json" mkdir "cypress\\reports\\.json"
-                if not exist "cypress\\reports\\html_reports" mkdir "cypress\\reports\\html_reports"
+                if not exist "cypress\\reports\\html" mkdir "cypress\\reports\\html"
                 '''
             }
         }
@@ -46,6 +45,19 @@ pipeline{
                 echo 'Running Cypress tests in headless mode'
                 bat 'npx cypress run --headless --browser chrome'
             }
-        }    
+        }   
+    }
+    post {
+        always {
+            publishHTML(target: [
+                allowMissing: false,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'cypress/reports/html',
+                reportFiles: 'index.html',
+                reportName: 'Cypress Mochawesome Report'
+            ])
+            archiveArtifacts artifacts: 'cypress/screenshots/*/', allowEmptyArchive: true
+        }
     }
 }

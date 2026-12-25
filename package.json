@@ -2,7 +2,8 @@
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
-    "cypress": "^16.1.1"
+    "cypress": "^16.1.1",
+    "cypress-mochawesome-reporter": "^5.0.0"
   },
   "cypress-cucumber-preprocessor": {
     "stepDefinitions": "cypress/E2E/StepDefinition/**/*.{js,ts}"
