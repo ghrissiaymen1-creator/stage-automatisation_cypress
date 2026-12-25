@@ -1,6 +1,5 @@
 import ComparePageObjects from '../PageObject/comparePageObjects';
-
-var { Given, When, Then, DataTable } = require('@badeball/cypress-cucumber-preprocessor');
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 
 
 

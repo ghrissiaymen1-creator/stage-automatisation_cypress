@@ -2,11 +2,9 @@ import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
 import AddObjects from '../PageObject/AddPageObjects'
 
 
-//var { Given, When, Then, DataTable } = require('@badeball/cypress-cucumber-preprocessor');
-
 Given(`I navigate to product page`, () => {
     // [Given] Sets up the initial state of the system.
-    cy.visit(AddObjects.UrlProduct);
+    cy.visit("https://demowebshop.tricentis.com/apparel-shoes");
 });
 
 When(`I select product options and add to cart`, () => {
@@ -17,9 +15,6 @@ When(`I select product options and add to cart`, () => {
     
 
 });
-
-
-
 Then(`product should be added`, () => {
     // [Then] Describes the expected outcome or result of the scenario.
     cy.get(AddObjects.BarNotificationSuccess).should('be.visible');

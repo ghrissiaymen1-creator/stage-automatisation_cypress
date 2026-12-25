@@ -1,6 +1,5 @@
 import endToEndShoppingPageObject from '../PageObject/endToEndShoppingPageObjects';
-
-var { Given, When, Then, DataTable } = require('@badeball/cypress-cucumber-preprocessor');
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 
 
 Given('I am logged in via API session cookie', () => {

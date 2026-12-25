@@ -19,6 +19,20 @@ module.exports = defineConfig({
   e2e: {
     // Point d'entrée Node.js exécuté avant le lancement des tests (hors navigateur)
     async setupNodeEvents(on, config) {
+      const tags =
+        config.env?.TAGS ??
+        config.env?.tags ??
+        process.env.TAGS ??
+        process.env.CYPRESS_TAGS ??
+        config.expose?.tags;
+
+      if (typeof tags === 'string' && tags.trim()) {
+        config.expose = {
+          ...config.expose,
+          tags: tags.trim(),
+        };
+      }
+
       // Initialise le préprocesseur Cucumber pour compiler les fichiers .feature
       await addCucumberPreprocessorPlugin(on, config);
 

@@ -1,4 +1,4 @@
-var { Given, When, Then, DataTable } = require('@badeball/cypress-cucumber-preprocessor');
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 const { default: VerifySearch } = require('../PageObject/VerifySearchPageObjects');
 
 When(`I enter {string} in the search box and click search`, (keyword) => {

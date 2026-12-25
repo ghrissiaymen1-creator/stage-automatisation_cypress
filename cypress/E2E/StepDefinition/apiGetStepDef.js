@@ -1,4 +1,4 @@
-var { Given, When, Then, DataTable } = require('@badeball/cypress-cucumber-preprocessor');
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 
 let apiResponse;
 Given('I send a GET request to the API endpoint', () => {

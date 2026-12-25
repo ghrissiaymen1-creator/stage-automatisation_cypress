@@ -1,5 +1,5 @@
 // Import des mots-clés Gherkin fournis par le plugin Cucumber
-const { Given, When, Then } = require('@badeball/cypress-cucumber-preprocessor');
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 
 // Tableau partagé entre les étapes du scénario pour stocker les races extraites
 let extractedBreeds = [];
