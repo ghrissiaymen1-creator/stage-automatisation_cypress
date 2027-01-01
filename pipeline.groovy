@@ -19,7 +19,7 @@ pipeline {
                 // Dépôt public : pas besoin de credentialsId.
                 git branch: 'main',
                     url: 'https://github.com/ghrissiaymen1-creator/stage-automatisation_cypress.git'
-                    CredentialsId: 'autog311' 
+                    credentialsId: 'autog311' 
             }
         }
 
