@@ -18,7 +18,8 @@ pipeline {
 
                 // Dépôt public : pas besoin de credentialsId.
                 git branch: 'main',
-                    url: 'https://github.com/Estou-maker/Stage_automatisation_G31.git'
+                    url: 'https://github.com/ghrissiaymen1-creator/stage-automatisation_cypress.git'
+                    CredentialsId: 'autog311' 
             }
         }
 
@@ -73,7 +74,7 @@ pipeline {
                         script: '''
                             echo Starting Cypress tests...
 
-                            call npx cypress run --headless --browser chrome
+                            call npx cypress run --headless --browser Edge
 
                             set "TEST_EXIT=%ERRORLEVEL%"
 
