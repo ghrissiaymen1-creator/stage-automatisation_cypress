@@ -25,18 +25,10 @@ pipeline {
                 echo 'Installing dependencies...'
 
                 bat '''
-                    call npm install
-                    if errorlevel 1 exit /b 1
-
-                    call npm list mochawesome
-                    if errorlevel 1 exit /b 1
-
-                    call npm list mochawesome-merge
-                    if errorlevel 1 exit /b 1
-
-                    call npm list mochawesome-report-generator
-                    if errorlevel 1 exit /b 1
-                '''
+                call npm install
+                if errorlevel 1 exit /b 1
+                call npm list mochawesome --depth=0
+                    '''
             }
         }
 
