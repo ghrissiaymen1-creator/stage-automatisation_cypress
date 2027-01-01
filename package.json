@@ -1,15 +1,11 @@
 {
   "devDependencies": {
-    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.2",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
-    "cypress": "^16.1.1",
-    "cypress-mochawesome-reporter": "^5.0.0"
-  },
-  "cypress-cucumber-preprocessor": {
-    "stepDefinitions": "cypress/E2E/StepDefinition/**/*.{js,ts}"
-  },
-  "dependencies": {
+    "cheerio": "^1.2.0",
+    "cypress": "^16.7.0",
     "exceljs": "^4.4.0",
-    "xlsx": "^0.18.5"
+    "mochawesome": "^8.1.1",
+    "sharp": "^0.35.6"
   }
 }
