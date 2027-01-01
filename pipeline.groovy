@@ -12,16 +12,13 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                echo 'Downloading project from GitHub...'
-
-                // Dépôt public : pas besoin de credentialsId.
-                git branch: 'main',
-                    url: 'https://github.com/ghrissiaymen1-creator/stage-automatisation_cypress.git'
-                    credentialsId: 'autog311' 
-            }
-        }
+       stage('Checkout') {
+    steps {
+        echo 'Downloading project from GitHub...'
+        git branch: 'main',
+            url: 'https://github.com/ghrissiaymen1-creator/stage-automatisation_cypress.git'
+    }
+}
 
         stage('Install Dependencies') {
             steps {
